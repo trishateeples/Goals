@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#28536b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Daywell" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="./icons/icon-192.png" />
+  <link rel="icon" href="./icons/daywell.svg" type="image/svg+xml" />
+  
+  <title>Daywell — Daily water</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section class="auth-screen" id="auth-screen">
+    <a class="brand auth-brand" href="#" aria-label="Daywell home"><span class="brand-mark">d</span><span>daywell</span></a>
+    <main class="auth-card">
+      <span class="auth-kicker">YOUR GOALS, TOGETHER</span>
+      <h1>Pick up where<br><em>you left off.</em></h1>
+      <p>Sign in with your email to keep your progress synced between your phone and computer.</p>
+      <form id="login-form">
+        <label for="login-email">Email address</label>
+        <input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" required />
+        <button class="primary-button auth-submit" id="login-submit" type="submit">Send me a sign-in link</button>
+      </form>
+      <p class="auth-message" id="auth-message" role="status" aria-live="polite">Preparing your sign-in…</p>
+      <div class="auth-divider"><span>OR</span></div>
+      <button class="local-mode-button" id="continue-local" type="button">Continue on this device only</button>
+      <p class="privacy-note">Your water history is private to your account.</p>
+    </main>
+    <p class="auth-footer">YOUR LIFE, AT YOUR PACE <span>✳</span></p>
+  </section>
+  <main class="app-shell" hidden>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daywell home"><span class="brand-mark">d</span><span>daywell</span></a>
+      <span class="today-label" id="today-label"></span>
+      <button class="install-button" id="install-app" type="button" hidden>＋ Install</button>
+      <button class="sign-out-button" id="sign-out" type="button" hidden>Sign out</button>
+      <button class="icon-button" id="settings-button" aria-label="Edit water goal" title="Edit water goal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/><path d="m19.4 13.5 1.1.8-1.6 2.8-1.3-.5a7.9 7.9 0 0 1-1.7 1l-.2 1.4h-3.3l-.2-1.4a7.9 7.9 0 0 1-1.7-1l-1.3.5-1.6-2.8 1.1-.8a7.5 7.5 0 0 1 0-2l-1.1-.8 1.6-2.8 1.3.5a7.9 7.9 0 0 1 1.7-1l.2-1.4h3.3l.2 1.4a7.9 7.9 0 0 1 1.7 1l1.3-.5 1.6 2.8-1.1.8a7.5 7.5 0 0 1 0 2Z" transform="translate(-1 -1) scale(1.08)"/></svg></button>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAILY CHECK-IN</p>
+      <h1>Make today<br><em>a little</em> better.</h1>
+      <p class="intro">Small steps add up. Start with a glass of water.</p>
+    </section>
+
+    <section class="water-card" aria-labelledby="water-heading">
+      <div class="card-topline"><div><span class="section-kicker">TODAY'S FOCUS</span><h2 id="water-heading">Drink more water</h2></div><span class="water-icon" aria-hidden="true">✳</span></div>
+      <div class="tracker-row">
+        <div class="progress-wrap" id="progress-wrap" role="img" aria-label="0 percent of daily water goal complete">
+          <svg class="progress-ring" viewBox="0 0 180 180" aria-hidden="true"><circle class="ring-track" cx="90" cy="90" r="77"/><circle class="ring-value" id="ring-value" cx="90" cy="90" r="77"/></svg>
+          <div class="ring-copy"><div><span id="consumed">0</span><span class="ring-unit"> oz</span></div><span class="ring-caption">of <span id="goal-inline">72</span> oz</span></div>
+        </div>
+        <div class="tracker-details">
+          <div class="remaining-number"><span id="remaining">64</span><span> oz</span></div>
+          <p class="remaining-label">left to reach your goal</p>
+          <div class="goal-line"><span class="goal-dot"></span><span>Daily goal</span><strong><span id="goal-label">72</span> oz</strong></div>
+          <button class="text-button" id="edit-goal-inline">Edit goal <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="log-heading"><div><h3>Add a drink</h3><p>Choose an amount to log</p></div><button class="custom-button" id="custom-button"><span>＋</span> Custom</button></div>
+      <div class="amount-buttons" id="amount-buttons">
+        <button class="amount-button" data-amount="8"><span class="cup-icon">◒</span><strong>8 oz</strong><small>small glass</small></button>
+        <button class="amount-button" data-amount="12"><span class="cup-icon">◒</span><strong>12 oz</strong><small>regular glass</small></button>
+        <button class="amount-button" data-amount="16"><span class="cup-icon">◒</span><strong>16 oz</strong><small>tall glass</small></button>
+      </div>
+      <div class="log-footer"><span class="saved-indicator"><span></span> <span id="saved-label">Saved on this device</span></span><button class="reset-link" id="undo-button" disabled>Undo last</button></div>
+    </section>
+
+    <section class="streak-card">
+      <div class="streak-symbol">✦</div><div><h3>One day at a time</h3><p>Build a routine that feels good to you.</p></div><div class="streak-count"><strong id="today-log-count">0</strong><span>drinks<br>logged</span></div>
+    </section>
+
+    <section class="week-card" aria-labelledby="week-heading">
+      <div class="week-heading"><div><span class="section-kicker">YOUR RECENT PROGRESS</span><h2 id="week-heading">Last 7 days</h2></div><span class="week-note">Your goal, day by day</span></div>
+      <div class="week-days" id="week-days"></div>
+    </section>
+
+    <footer class="footer"><span>YOUR LIFE, AT YOUR PACE</span><span class="footer-sparkle">✳</span></footer>
+  </main>
+
+  <dialog id="goal-dialog" class="modal">
+    <form method="dialog" id="goal-form"><button class="modal-close" aria-label="Close">×</button><span class="modal-kicker">YOUR DAILY TARGET</span><h2>Set your water goal</h2><p>Choose an amount that works for you. You can change it anytime.</p><label class="field-label" for="goal-input">Daily goal <span>(ounces)</span></label><div class="input-wrap"><input id="goal-input" type="number" min="1" max="999" step="1" value="72" inputmode="numeric"><span>oz</span></div><div class="modal-actions"><button class="secondary-button" type="button" id="goal-cancel">Cancel</button><button class="primary-button" type="submit">Save goal</button></div></form>
+  </dialog>
+  <dialog id="custom-dialog" class="modal">
+    <form method="dialog" id="custom-form"><button class="modal-close" aria-label="Close">×</button><span class="modal-kicker">LOG A DRINK</span><h2>How much water?</h2><p>Add any amount you drank. You can always undo your last entry.</p><label class="field-label" for="custom-input">Amount <span>(ounces)</span></label><div class="input-wrap"><input id="custom-input" type="number" min="1" max="999" step="1" placeholder="e.g. 10" inputmode="numeric"><span>oz</span></div><div class="modal-actions"><button class="secondary-button" type="button" id="custom-cancel">Cancel</button><button class="primary-button" type="submit">Add water</button></div></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
