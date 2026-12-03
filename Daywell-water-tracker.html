@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fbfaf7" />
+  <title>Daywell — Daily water</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+:root{--ink:#28536b;--muted:#718486;--paper:#fbfaf7;--card:#fffefa;--green:#739d84;--green-dark:#28536b;--mint:#cbe6c7;--line:#e9ebe5;--lime:#f3a5bc;--azure:#b4cccf;--orchid:#f3a5bc;--peach:#ffc49b;--shadow:0 20px 70px rgba(40,83,107,.08)}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}.app-shell{max-width:1120px;margin:auto;padding:0 56px}.topbar{height:86px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(41,57,47,.08)}.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font:800 18px Manrope,sans-serif;letter-spacing:-.7px;text-decoration:none}.brand-mark{width:27px;height:27px;display:grid;place-items:center;border-radius:9px;background:var(--green);color:var(--lime);font:800 19px Manrope,sans-serif}.today-label{font-size:12px;color:#69756e;letter-spacing:.7px;text-transform:uppercase}.icon-button{height:38px;width:38px;border:1px solid #e2e5dd;border-radius:50%;display:grid;place-items:center;background:transparent;color:#536259;cursor:pointer}.icon-button:hover{background:#eeefe8}.icon-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round}.welcome{padding:53px 0 31px}.eyebrow,.section-kicker,.modal-kicker{font-size:10px;letter-spacing:1.65px;font-weight:700;color:#849087}.eyebrow{display:flex;align-items:center;gap:8px;margin:0 0 19px}.eyebrow-dot{width:7px;height:7px;border-radius:50%;background:#a6c873}.welcome h1{font:600 clamp(40px,5vw,58px)/1.08 Manrope,sans-serif;letter-spacing:-3.2px;margin:0;color:#26352f}.welcome h1 em{font-family:Georgia,serif;font-weight:400;color:#718664}.intro{color:#7d8880;font-size:14px;margin:17px 0 0}.water-card{background:var(--card);border:1px solid rgba(37,58,44,.06);border-radius:22px;padding:30px 34px 20px;box-shadow:var(--shadow);max-width:760px;margin:0 auto}.card-topline{display:flex;align-items:flex-start;justify-content:space-between}.section-kicker{font-size:9px;letter-spacing:1.45px}.card-topline h2{font:700 20px Manrope,sans-serif;letter-spacing:-.5px;margin:8px 0 0}.water-icon{height:38px;width:38px;border-radius:13px;background:#f0f3e9;color:#66825e;display:grid;place-items:center;font-size:19px}.tracker-row{display:flex;justify-content:center;align-items:center;gap:56px;padding:29px 0 24px}.progress-wrap{height:176px;width:176px;position:relative;display:grid;place-items:center;flex:none}.progress-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}.progress-ring circle{fill:none;stroke-width:9}.ring-track{stroke:#edf0e9}.ring-value{stroke:var(--green);stroke-linecap:round;stroke-dasharray:483.8;stroke-dashoffset:483.8;transition:stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1)}.ring-copy{text-align:center;font:700 31px Manrope,sans-serif;letter-spacing:-1.8px;color:var(--ink)}.ring-unit{font-size:14px;letter-spacing:0;color:#7e8a81}.ring-caption{display:block;font:500 11px 'DM Sans',sans-serif;letter-spacing:0;color:#849087;margin-top:4px}.tracker-details{width:190px}.remaining-number{font:700 34px Manrope,sans-serif;letter-spacing:-1.5px;color:var(--green-dark)}.remaining-number span+span{font:500 15px 'DM Sans',sans-serif;letter-spacing:0;color:#748178}.remaining-label{color:#869087;font-size:12px;margin:2px 0 19px}.goal-line{border-top:1px solid var(--line);padding:14px 0 10px;display:flex;align-items:center;gap:8px;font-size:12px;color:#7d8880}.goal-dot{width:7px;height:7px;border-radius:50%;background:#b2ce7b}.goal-line strong{margin-left:auto;font-weight:600;color:#3b4b42}.text-button{padding:0;border:0;background:none;color:var(--green);font:600 11px 'DM Sans',sans-serif;cursor:pointer}.text-button span{font-size:14px;margin-left:2px}.divider{height:1px;background:var(--line)}.log-heading{display:flex;align-items:center;justify-content:space-between;padding:19px 0 14px}.log-heading h3,.streak-card h3{font:700 14px Manrope,sans-serif;margin:0}.log-heading p,.streak-card p{font-size:11px;color:#89928a;margin:4px 0 0}.custom-button{display:flex;align-items:center;gap:5px;background:#fff;border:1px solid #e2e7df;border-radius:9px;padding:8px 10px;color:#53675b;font:600 11px 'DM Sans',sans-serif;cursor:pointer}.custom-button:hover,.amount-button:hover{border-color:#aabdaa;background:#f7faf5}.custom-button span{font-size:16px;line-height:10px}.amount-buttons{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.amount-button{border:1px solid #e9ebe5;border-radius:12px;background:#fffefa;min-height:76px;padding:10px;display:grid;grid-template-columns:20px 1fr;grid-template-rows:1fr 1fr;align-items:center;text-align:left;cursor:pointer;color:var(--ink);transition:.18s}.amount-button:active{transform:scale(.98)}.amount-button .cup-icon{grid-row:1/3;font-size:19px;color:#729b80;transform:rotate(180deg);display:block}.amount-button strong{font:700 13px Manrope,sans-serif}.amount-button small{font-size:9px;color:#8b958d}.log-footer{display:flex;justify-content:space-between;align-items:center;padding:16px 0 0}.saved-indicator{display:flex;align-items:center;gap:6px;color:#929b93;font-size:10px}.saved-indicator span{height:6px;width:6px;border-radius:50%;background:#92b987}.reset-link{border:0;background:none;color:var(--green);font:600 10px 'DM Sans',sans-serif;cursor:pointer;padding:4px}.reset-link:disabled{color:#b5bcb5;cursor:default}.streak-card{max-width:760px;margin:17px auto 0;border:1px solid rgba(37,58,44,.06);border-radius:15px;background:#f0f1e9;display:flex;align-items:center;padding:15px 20px;gap:13px}.streak-symbol{height:34px;width:34px;border-radius:11px;background:#e0e9d1;color:#668255;display:grid;place-items:center;font-size:15px}.streak-card h3{font-size:12px}.streak-card p{font-size:10px}.streak-count{margin-left:auto;display:flex;align-items:center;gap:7px}.streak-count strong{font:700 20px Manrope,sans-serif;color:var(--green)}.streak-count span{font-size:9px;line-height:1.25;color:#7e8b80}.footer{display:flex;justify-content:center;align-items:center;gap:8px;color:#a5ada4;font-size:8px;letter-spacing:1.8px;padding:34px 0}.footer-sparkle{color:#9ab179;font-size:12px}.modal{border:0;border-radius:20px;padding:0;width:min(420px,calc(100vw - 32px));box-shadow:0 22px 90px rgba(17,34,25,.22);color:var(--ink)}.modal::backdrop{background:rgba(26,40,32,.35);backdrop-filter:blur(3px)}.modal form{padding:30px}.modal-close{position:absolute;right:16px;top:13px;border:0;background:transparent;color:#849087;font-size:24px;cursor:pointer}.modal-kicker{font-size:9px}.modal h2{font:700 22px Manrope,sans-serif;letter-spacing:-.7px;margin:10px 0 7px}.modal p{font-size:12px;line-height:1.55;color:#7d8880;margin:0 0 22px}.field-label{display:block;font-size:11px;font-weight:600;margin-bottom:8px}.field-label span{color:#8d978e;font-weight:400}.input-wrap{border:1px solid #dfe5dc;border-radius:10px;display:flex;align-items:center;padding:0 13px;gap:8px}.input-wrap:focus-within{border-color:#7da387;box-shadow:0 0 0 3px rgba(125,163,135,.13)}.input-wrap input{height:48px;min-width:0;flex:1;border:0;outline:0;font:600 18px Manrope,sans-serif;color:var(--ink);background:transparent}.input-wrap span{font-size:12px;color:#879188}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:22px}.primary-button,.secondary-button{border:0;border-radius:9px;padding:11px 16px;font:600 11px 'DM Sans',sans-serif;cursor:pointer}.primary-button{background:var(--green);color:white}.primary-button:hover{background:var(--green-dark)}.secondary-button{background:#f1f2ed;color:#66736a}.toast{position:fixed;left:50%;bottom:25px;transform:translate(-50%,16px);background:#243b31;color:#fff;padding:10px 16px;border-radius:10px;font-size:12px;opacity:0;pointer-events:none;transition:.2s;box-shadow:0 8px 25px #1d392e33}.toast.visible{opacity:1;transform:translate(-50%,0)}@media(max-width:700px){.app-shell{padding:0 22px}.topbar{height:72px}.welcome{padding:41px 0 25px}.welcome h1{letter-spacing:-2.4px}.water-card{padding:24px 20px 17px;border-radius:18px}.tracker-row{gap:25px;padding:27px 0 23px}.progress-wrap{width:145px;height:145px}.ring-copy{font-size:27px}.tracker-details{width:145px}.remaining-number{font-size:29px}.streak-card{padding:13px 15px}}@media(max-width:390px){.app-shell{padding:0 14px}.water-card{padding:21px 14px 15px}.tracker-row{gap:17px}.progress-wrap{width:132px;height:132px}.tracker-details{width:127px}.remaining-number{font-size:27px}.amount-buttons{gap:6px}.amount-button{padding:8px 6px;grid-template-columns:17px 1fr}.amount-button small{font-size:8px}}
+.week-card{max-width:760px;margin:13px auto 0;padding:19px 22px 16px;background:#fffefa;border:1px solid rgba(37,58,44,.06);border-radius:15px}.week-heading{display:flex;align-items:flex-end;justify-content:space-between}.week-heading h2{font:700 15px Manrope,sans-serif;letter-spacing:-.35px;margin:5px 0 0}.week-note{font-size:10px;color:#919b91;padding-bottom:2px}.week-days{display:grid;grid-template-columns:repeat(7,1fr);gap:11px;margin-top:16px}.week-day{display:flex;align-items:center;flex-direction:column;gap:7px;color:#8a958b}.week-bar{height:48px;width:100%;max-width:37px;background:#f0f2ec;border-radius:7px;display:flex;align-items:flex-end;overflow:hidden}.week-bar span{display:block;width:100%;min-height:0;background:#a9c78e;border-radius:7px;transition:height .4s}.week-day.is-today .week-bar{outline:1px solid #d5dfcb;outline-offset:2px}.week-day.is-today .week-bar span{background:var(--green)}.week-day.is-complete .week-bar span{background:#739a70}.week-day strong{font:600 9px 'DM Sans',sans-serif;white-space:nowrap;color:#77847b}.week-date{text-align:center;font-size:9px;line-height:1.35;color:#909a91}.week-day.is-today .week-date{font-weight:700;color:var(--green)}@media(max-width:500px){.week-card{padding:17px 14px 14px}.week-days{gap:6px}.week-bar{max-width:31px;height:42px}.week-date{font-size:8px}.week-note{font-size:9px}}
+
+/* Soft planner palette inspired by the supplied mood board */
+.topbar{border-bottom-color:#e8ece8}.brand-mark{background:#28536b;color:#cbe6c7}.today-label{color:#55777e;background:#e8f0ef;border-radius:20px;padding:8px 11px}.icon-button{border-color:#dce7e5;color:#28536b}.icon-button:hover{background:#eaf1ef}.eyebrow-dot{background:#8fb78f}.welcome h1{color:#28536b}.welcome h1 em{font-family:'Segoe Print','Bradley Hand',cursive;font-size:.9em;color:#d47f99;letter-spacing:-2px}.intro{color:#718486}.water-card{border-color:#e4ece8;box-shadow:0 20px 70px rgba(40,83,107,.08)}.water-icon{background:#fff0e6;color:#b97861}.ring-track{stroke:#e5eff0}.ring-value{stroke:#5f8f91}.goal-dot{background:#8fb78f}.text-button{color:#477d81}.custom-button{background:#eaf1ef;border-color:#d5e3e1;color:#28536b}.custom-button:hover{background:#dcebea}.amount-button{border-color:#e5ebe7}.amount-button:nth-child(1){background:#f0f7ef;border-color:#dcebd9}.amount-button:nth-child(2){background:#edf4f5;border-color:#dce8e9}.amount-button:nth-child(3){background:#fff2e8;border-color:#f5e3d6}.amount-button .cup-icon{color:#6d9b86}.amount-button:nth-child(2) .cup-icon{color:#5b8290}.amount-button:nth-child(3) .cup-icon{color:#cb8d73}.amount-button:hover{filter:brightness(.98)}.saved-indicator span{background:#8fb78f}.reset-link{color:#577e82}.streak-card{background:#f9e9ed;border-color:#f2dce2}.streak-symbol{background:#f4dce3;color:#bd6f89}.streak-count strong{color:#28536b}.week-card{background:#f1f7ef;border-color:#e1ecdf}.week-note{color:#6f8b83}.week-bar{background:#e2eee1}.week-bar span{background:#8fb78f}.week-day.is-today .week-bar{outline-color:#9bbda1}.week-day.is-today .week-bar span{background:#28536b}.week-day.is-complete .week-bar span{background:#74a384}.week-day.is-today .week-date{color:#28536b}.footer{color:#91a09b}.footer-sparkle{color:#d47f99}.input-wrap:focus-within{border-color:#80a9aa;box-shadow:0 0 0 3px rgba(128,169,170,.16)}.primary-button{background:#28536b}.primary-button:hover{background:#1e4256}.toast{background:#28536b}
+/* Brighter planner accents */
+:root{--green:#5d9f74;--green-dark:#28536b;--mint:#b4ddb3;--azure:#8fc6d0;--orchid:#ec86a7;--peach:#ffb27d}
+.brand-mark{color:#c8e8b8}.today-label{color:#28536b;background:#d9ebeb}.eyebrow-dot{background:#63a874}.welcome h1 em{color:#d95e83}.water-icon{background:#ffe3cf;color:#bd674d}.ring-track{stroke:#deecee}.ring-value{stroke:#438f98}.goal-dot{background:#68a879}.text-button{color:#327b84}.custom-button{background:#deeff0;border-color:#c7e2e3;color:#28536b}.amount-button:nth-child(1){background:#e3f2df;border-color:#c6e3c2}.amount-button:nth-child(2){background:#dfedf2;border-color:#c4dfe5}.amount-button:nth-child(3){background:#ffeadb;border-color:#f6d6bd}.amount-button .cup-icon{color:#4c9a68}.amount-button:nth-child(2) .cup-icon{color:#438c9a}.amount-button:nth-child(3) .cup-icon{color:#d27b54}.saved-indicator span{background:#5d9f74}.streak-card{background:#f8dce5;border-color:#f0c4d2}.streak-symbol{background:#f4c5d4;color:#b54f72}.week-card{background:#eaf4e7;border-color:#d2e7cd}.week-note{color:#527c72}.week-bar{background:#d9ead7}.week-bar span{background:#73ad7b}.week-day.is-today .week-bar{outline-color:#79ad84}.week-day.is-today .week-bar span{background:#28536b}.week-day.is-complete .week-bar span{background:#4f9a6c}.week-day.is-today .week-date{color:#28536b}.footer-sparkle{color:#e06a8d}.primary-button{background:#28536b}.primary-button:hover{background:#1d4257}.toast{background:#28536b}
+
+</style>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Daywell home"><span class="brand-mark">d</span><span>daywell</span></a>
+      <span class="today-label" id="today-label"></span>
+      <button class="icon-button" id="settings-button" aria-label="Edit water goal" title="Edit water goal"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.7a3.3 3.3 0 1 0 0 6.6 3.3 3.3 0 0 0 0-6.6Z"/><path d="m19.4 13.5 1.1.8-1.6 2.8-1.3-.5a7.9 7.9 0 0 1-1.7 1l-.2 1.4h-3.3l-.2-1.4a7.9 7.9 0 0 1-1.7-1l-1.3.5-1.6-2.8 1.1-.8a7.5 7.5 0 0 1 0-2l-1.1-.8 1.6-2.8 1.3.5a7.9 7.9 0 0 1 1.7-1l.2-1.4h3.3l.2 1.4a7.9 7.9 0 0 1 1.7 1l1.3-.5 1.6 2.8-1.1.8a7.5 7.5 0 0 1 0 2Z" transform="translate(-1 -1) scale(1.08)"/></svg></button>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR DAILY CHECK-IN</p>
+      <h1>Make today<br><em>a little</em> better.</h1>
+      <p class="intro">Small steps add up. Start with a glass of water.</p>
+    </section>
+
+    <section class="water-card" aria-labelledby="water-heading">
+      <div class="card-topline"><div><span class="section-kicker">TODAY'S FOCUS</span><h2 id="water-heading">Drink more water</h2></div><span class="water-icon" aria-hidden="true">✳</span></div>
+      <div class="tracker-row">
+        <div class="progress-wrap" id="progress-wrap" role="img" aria-label="0 percent of daily water goal complete">
+          <svg class="progress-ring" viewBox="0 0 180 180" aria-hidden="true"><circle class="ring-track" cx="90" cy="90" r="77" fill="none"/><circle class="ring-value" id="ring-value" cx="90" cy="90" r="77" fill="none"/></svg>
+          <div class="ring-copy"><div><span id="consumed">0</span><span class="ring-unit"> oz</span></div><span class="ring-caption">of <span id="goal-inline">72</span> oz</span></div>
+        </div>
+        <div class="tracker-details">
+          <div class="remaining-number"><span id="remaining">64</span><span> oz</span></div>
+          <p class="remaining-label">left to reach your goal</p>
+          <div class="goal-line"><span class="goal-dot"></span><span>Daily goal</span><strong><span id="goal-label">72</span> oz</strong></div>
+          <button class="text-button" id="edit-goal-inline">Edit goal <span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="log-heading"><div><h3>Add a drink</h3><p>Choose an amount to log</p></div><button class="custom-button" id="custom-button"><span>＋</span> Custom</button></div>
+      <div class="amount-buttons" id="amount-buttons">
+        <button class="amount-button" data-amount="8"><span class="cup-icon">◒</span><strong>8 oz</strong><small>small glass</small></button>
+        <button class="amount-button" data-amount="12"><span class="cup-icon">◒</span><strong>12 oz</strong><small>regular glass</small></button>
+        <button class="amount-button" data-amount="16"><span class="cup-icon">◒</span><strong>16 oz</strong><small>tall glass</small></button>
+      </div>
+      <div class="log-footer"><span class="saved-indicator"><span></span> Saved on this device</span><button class="reset-link" id="undo-button" disabled>Undo last</button></div>
+    </section>
+
+    <section class="streak-card">
+      <div class="streak-symbol">✦</div><div><h3>One day at a time</h3><p>Build a routine that feels good to you.</p></div><div class="streak-count"><strong id="today-log-count">0</strong><span>drinks<br>logged</span></div>
+    </section>
+
+    <section class="week-card" aria-labelledby="week-heading">
+      <div class="week-heading"><div><span class="section-kicker">YOUR RECENT PROGRESS</span><h2 id="week-heading">Last 7 days</h2></div><span class="week-note">Your goal, day by day</span></div>
+      <div class="week-days" id="week-days"></div>
+    </section>
+
+    <footer class="footer"><span>YOUR LIFE, AT YOUR PACE</span><span class="footer-sparkle">✳</span></footer>
+  </main>
+
+  <dialog id="goal-dialog" class="modal">
+    <form method="dialog" id="goal-form"><button class="modal-close" aria-label="Close">×</button><span class="modal-kicker">YOUR DAILY TARGET</span><h2>Set your water goal</h2><p>Choose an amount that works for you. You can change it anytime.</p><label class="field-label" for="goal-input">Daily goal <span>(ounces)</span></label><div class="input-wrap"><input id="goal-input" type="number" min="1" max="999" step="1" value="72" inputmode="numeric"><span>oz</span></div><div class="modal-actions"><button class="secondary-button" type="button" id="goal-cancel">Cancel</button><button class="primary-button" type="submit">Save goal</button></div></form>
+  </dialog>
+  <dialog id="custom-dialog" class="modal">
+    <form method="dialog" id="custom-form"><button class="modal-close" aria-label="Close">×</button><span class="modal-kicker">LOG A DRINK</span><h2>How much water?</h2><p>Add any amount you drank. You can always undo your last entry.</p><label class="field-label" for="custom-input">Amount <span>(ounces)</span></label><div class="input-wrap"><input id="custom-input" type="number" min="1" max="999" step="1" placeholder="e.g. 10" inputmode="numeric"><span>oz</span></div><div class="modal-actions"><button class="secondary-button" type="button" id="custom-cancel">Cancel</button><button class="primary-button" type="submit">Add water</button></div></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+const STORAGE_KEY = 'daywell-water-v1';
+const $ = (id) => document.getElementById(id);
+const today = new Date();
+const dateKey = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+const state = loadState();
+let toastTimer;
+
+function loadState(){
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    const days = saved.days && typeof saved.days === 'object' ? saved.days : {};
+    // Keep progress from the earlier first pass when updating an existing browser save.
+    if (!saved.days && saved.date && Array.isArray(saved.entries)) days[saved.date] = saved.entries;
+    for (const [date, entries] of Object.entries(days)) {
+      days[date] = Array.isArray(entries) ? entries.filter(n => Number.isFinite(n) && n > 0) : [];
+    }
+    if (!days[dateKey]) days[dateKey] = [];
+    return { goal: Number(saved.goal) || 72, days };
+  } catch { return { goal: 72, days: { [dateKey]: [] } }; }
+}
+function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+function entries(){ return state.days[dateKey] || []; }
+function total(){ return entries().reduce((sum, amount) => sum + amount, 0); }
+function weekDates(){
+  return Array.from({length:7},(_,index)=>{
+    const date=new Date(today); date.setDate(today.getDate()-6+index);
+    return {key:`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`,label:date.toLocaleDateString(undefined,{weekday:'short'}),day:date.getDate()};
+  });
+}
+function render(){
+  const amount = total(), goal = state.goal, pct = Math.min(100, Math.round(amount / goal * 100));
+  $('consumed').textContent = amount.toLocaleString();
+  $('remaining').textContent = Math.max(0, goal - amount).toLocaleString();
+  $('goal-inline').textContent = goal.toLocaleString(); $('goal-label').textContent = goal.toLocaleString();
+  $('ring-value').style.strokeDashoffset = String(483.8 * (1 - Math.min(amount / goal, 1)));
+  $('progress-wrap').setAttribute('aria-label', `${pct} percent of daily water goal complete`);
+  $('today-log-count').textContent = entries().length;
+  $('undo-button').disabled = entries().length === 0;
+  $('goal-input').value = goal;
+  if(amount >= goal) $('remaining').parentElement.nextElementSibling.textContent = 'daily goal reached';
+  else $('remaining').parentElement.nextElementSibling.textContent = 'left to reach your goal';
+  const week=weekDates();
+  $('week-days').innerHTML=week.map(day=>{
+    const dayEntries=state.days[day.key]||[];
+    const dayTotal=dayEntries.reduce((sum,n)=>sum+n,0);
+    const dayPct=Math.min(100,Math.round(dayTotal/goal*100));
+    const classes=`week-day${day.key===dateKey?' is-today':''}${dayTotal>=goal?' is-complete':''}`;
+    return `<div class="${classes}" aria-label="${day.label} ${day.day}: ${dayTotal} of ${goal} ounces"><div class="week-bar"><span style="height:${dayPct}%"></span></div><strong>${dayTotal?dayTotal+' oz':'—'}</strong><span class="week-date">${day.label}<br>${day.day}</span></div>`;
+  }).join('');
+}
+function add(amount){ state.days[dateKey] ||= []; state.days[dateKey].push(amount); save(); render(); showToast(amount >= 16 ? `${amount} oz added. Nice!` : `${amount} oz added`); }
+function showToast(message){const toast=$('toast');toast.textContent=message;toast.classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('visible'),1800);}
+function showGoal(){ $('goal-input').value=state.goal; $('goal-dialog').showModal(); }
+function showCustom(){ $('custom-input').value=''; $('custom-dialog').showModal(); setTimeout(()=>$('custom-input').focus(),50); }
+
+$('today-label').textContent = today.toLocaleDateString(undefined,{weekday:'short',month:'long',day:'numeric'}).toUpperCase();
+document.querySelectorAll('.amount-button').forEach(button=>button.addEventListener('click',()=>add(Number(button.dataset.amount))));
+$('settings-button').addEventListener('click',showGoal); $('edit-goal-inline').addEventListener('click',showGoal);
+$('goal-cancel').addEventListener('click',()=>$('goal-dialog').close()); $('custom-cancel').addEventListener('click',()=>$('custom-dialog').close());
+$('goal-form').addEventListener('submit',(event)=>{event.preventDefault();const goal=Math.floor(Number($('goal-input').value));if(!Number.isFinite(goal)||goal<1||goal>999){$('goal-input').focus();return;}state.goal=goal;save();render();$('goal-dialog').close();showToast('Daily goal updated');});
+$('custom-button').addEventListener('click',showCustom);
+$('custom-form').addEventListener('submit',(event)=>{event.preventDefault();const amount=Math.floor(Number($('custom-input').value));if(!Number.isFinite(amount)||amount<1||amount>999){$('custom-input').focus();return;}add(amount);$('custom-dialog').close();});
+$('undo-button').addEventListener('click',()=>{if(!entries().length)return;const amount=entries().pop();save();render();showToast(`${amount} oz entry undone`);});
+save();render();
+
+</script>
+</body>
+</html>
